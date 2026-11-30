@@ -11,7 +11,7 @@ The server must have `online-mode=false` in `server.properties` (affects LAN onl
 2) Browse to the folder with `mc-bedrock-chatlog.js`
 3) Run the following commands:
    
-> ```npm i```
+> ```npm i --allow-git=all```
 
 > ```node ./mc-bedrock-chatlog.js -h 10.0.0.5 -p 19132```
 
@@ -71,7 +71,7 @@ services:
       - ./mc-bedrock-chatlog:/usr/src/app
       - /etc/localtime:/etc/localtime:ro
       - /etc/timezone:/etc/timezone:ro
-    command: ["sh", "-c", "apt-get update && apt-get install -y cmake && npm install && node mc-bedrock-chatlog.js -h minecraft-bedrock"]
+    command: ["sh", "-c", "apt-get update && apt-get install -y cmake && npm install --allow-git=all && node mc-bedrock-chatlog.js -h minecraft-bedrock"]
     stdin_open: true # Keep the container running
     tty: true        # Allocate a pseudo-TTY for the container
     environment:

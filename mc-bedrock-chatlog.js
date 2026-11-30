@@ -1,4 +1,4 @@
-/// Minecraft Bedrock Chat Logger (1.0.16)
+/// Minecraft Bedrock Chat Logger (1.0.17)
 ///
 /// A simple bot that logs chat messages and other events from a Bedrock server.
 /// 
@@ -16,7 +16,7 @@
 /// 1) Install Node.js
 /// 2) Browse to the folder with mc-bedrock-chatlog.js
 /// 3) Run the following commands:
-/// > npm i
+/// > npm i --allow-git=all
 /// > node mc-bedrock-chatlog.js -h 10.0.0.5 -p 19132
 
 /// The bot will connect to the server and start logging chat messages.
@@ -41,8 +41,8 @@ try
   const {execSync} = require('child_process');
   execSync('npm i -g npm-check-updates', {stdio: 'inherit'});
   execSync('ncu -u', {stdio: 'inherit'});
-  execSync('npm i', {stdio: 'inherit'});
-  execSync('npm audit fix', {stdio: 'inherit'});
+  execSync('npm i --allow-git=all', {stdio: 'inherit'});
+  execSync('npm audit fix --allow-git=all', {stdio: 'inherit'});
 }
 catch (error)
 {
@@ -61,7 +61,7 @@ catch (error)
 {
   if (error.code === 'MODULE_NOT_FOUND')
   {
-    console.error('Required module not found. Please run "npm i" in this directory to install the missing dependencies.');
+    console.error('Required module not found. Please run "npm i --allow-git=all" in this directory to install the missing dependencies.');
     process.exit(1);
   }
   else
